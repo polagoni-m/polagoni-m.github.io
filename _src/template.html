@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mayank Goud Polagoni · Robotics, Controls &amp; Embedded Engineer</title>
+<meta name="description" content="Mayank Goud Polagoni: MS Robotics (Northeastern, 2026). Controls, embedded firmware, perception and test engineering, with {{N_REPOS}} public repos on GitHub.">
+<meta name="author" content="Mayank Goud Polagoni">
+<link rel="canonical" href="https://mayankpolagoni.space/">
+<meta name="theme-color" content="#0a0c0f">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Mayank Goud Polagoni · Robotics, Controls &amp; Embedded">
+<meta property="og:description" content="MS Robotics, Northeastern. Controls, embedded firmware, perception and test, with {{N_REPOS}} public repos.">
+<meta property="og:url" content="https://mayankpolagoni.space/">
+<meta property="og:image" content="https://mayankpolagoni.space/images/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mayank Goud Polagoni, robotics engineer: controls, embedded, perception">
+<meta property="profile:first_name" content="Mayank Goud">
+<meta property="profile:last_name" content="Polagoni">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mayank Goud Polagoni · Robotics, Controls &amp; Embedded">
+<meta name="twitter:description" content="MS Robotics, Northeastern. Controls, embedded firmware, perception and test.">
+<meta name="twitter:image" content="https://mayankpolagoni.space/images/og.png">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<script>(function(){try{var q=location.search.match(/theme=(light|dark)/);var t=q?q[1]:localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)}catch(e){}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..700&amp;family=JetBrains+Mono:wght@400..600&amp;display=swap">
+<link rel="stylesheet" href="assets/site.css?v={{V_CSS}}">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Mayank Goud Polagoni","url":"https://mayankpolagoni.space/",
+ "email":"mailto:polagoni.m@northeastern.edu","telephone":"+1-617-602-2931",
+ "address":{"@type":"PostalAddress","addressLocality":"Boston","addressRegion":"MA","addressCountry":"US"},
+ "alumniOf":[{"@type":"CollegeOrUniversity","name":"Northeastern University"},{"@type":"CollegeOrUniversity","name":"CVR College of Engineering"}],
+ "knowsAbout":["Robotics","Control systems","Embedded firmware","State estimation","Perception","SLAM","Motion planning","Reinforcement learning","PLC automation","Test and validation"],
+ "sameAs":["https://github.com/polagoni-m","https://linkedin.com/in/mayank-goud"]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Mayank Goud Polagoni, back to top"><span class="mark">MP</span><span>Mayank Polagoni</span></a>
+    <ul id="menu">
+      <li><a href="#work">What I do</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="icon-btn theme-btn" type="button" aria-label="Switch theme">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <canvas id="scan" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div>
+        <span class="status"><span class="dot" aria-hidden="true"></span>Open to full-time roles &middot; Boston, MA</span>
+        <h1 id="hero-title">Mayank Goud<br>Polagoni<span class="accent">.</span></h1>
+        <p class="lede">Robotics engineer with an <strong>MS in Robotics from Northeastern</strong>. I work on the parts of a robot that have to be right at run time: <strong>control loops and firmware</strong>, <strong>state estimation</strong> and <strong>perception</strong>, and I back them with tests, CI and numbers you can rerun.</p>
+        <div class="cta">
+          <a class="btn primary" href="#projects">See projects {{ICON_ARROW}}</a>
+          <a class="btn" href="resume.pdf" target="_blank" rel="noopener">{{ICON_DOWNLOAD}}Résumé</a>
+          <a class="btn" href="mailto:polagoni.m@northeastern.edu">{{ICON_MAIL}}Email me</a>
+        </div>
+      </div>
+      <aside class="panel reveal" aria-label="Profile summary">
+        <div class="panel-head"><i></i><i></i><i></i><span>profile.yaml</span></div>
+        <dl class="kv">
+          <div><dt>focus</dt><dd><b>controls</b> &middot; embedded &middot; perception &middot; test</dd></div>
+          <div><dt>education</dt><dd>MS Robotics, Northeastern (May 2026)<br>B.Tech EEE, CVR College of Engineering</dd></div>
+          <div><dt>experience</dt><dd>Research intern, DRDL: DC-motor control on a HIL bench</dd></div>
+          <div><dt>stack</dt><dd>C++ &middot; Python &middot; ROS 2 &middot; Zephyr &middot; MATLAB/Simulink</dd></div>
+          <div><dt>location</dt><dd>Boston, MA &middot; open to relocation</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+  <div class="wrap">
+    <div class="stats" style="margin-top:0">
+      <div class="stat"><b>{{N_REPOS}}</b><span>public repos on GitHub</span></div>
+      <div class="stat"><b>MS</b><span>Robotics &middot; Northeastern &rsquo;26</span></div>
+      <div class="stat"><b>B.Tech</b><span>Electrical &amp; Electronics Eng.</span></div>
+      <div class="stat"><b>DRDL</b><span>Controls research internship</span></div>
+    </div>
+  </div>
+
+  <section class="block" id="work" aria-labelledby="work-title" style="border-top:0">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="eyebrow">01 / What I do</span><h2 id="work-title">From the control loop<br>to the test report.</h2></div>
+        <p>Six areas I build in. Pick one to filter the projects below.</p>
+      </div>
+      <div class="areas">{{TILES}}
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="projects" aria-labelledby="projects-title">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="eyebrow">02 / Projects</span><h2 id="projects-title">Selected work.</h2></div>
+        <p>Every card links to a public repo with its code, tests and results. Numbers come straight from each repo&rsquo;s README; the chip under the title names where it runs.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter projects by area">{{FILTERS}}</div>
+      <p id="filter-status" class="sr" aria-live="polite"></p>
+      <div class="grid" id="project-grid">{{CARDS}}
+      </div>
+      <div class="more"><button class="btn" id="show-all" type="button">Show all {{N_PUBLIC}} projects {{ICON_ARROW}}</button></div>
+    </div>
+  </section>
+
+  <section class="block" id="coursework" aria-labelledby="course-title">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="eyebrow">03 / Coursework</span><h2 id="course-title">Course labs &amp; assignments.</h2></div>
+        <p>Smaller graded projects from the MS, with code and reports in the <a class="link" href="https://github.com/polagoni-m/coursework-archive" target="_blank" rel="noopener">coursework archive</a>.</p>
+      </div>
+      <div class="courses">{{COURSES}}
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="experience" aria-labelledby="exp-title">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="eyebrow">04 / Experience</span><h2 id="exp-title">Education &amp; experience.</h2></div>
+      </div>
+      <ol class="timeline">
+        <li class="reveal">
+          <div class="when">Sep 2024 &ndash; May 2026</div>
+          <div class="what">
+            <h3>Master of Science, Robotics</h3>
+            <div class="org">Northeastern University &middot; Boston, MA &middot; Concentration in Electrical &amp; Computer Engineering</div>
+            <p>Perception, estimation, planning, learning and control, across classical and modern methods.</p>
+            <div class="chips">
+              <span class="chip">Mobile Robotics</span><span class="chip">Robotic Sensing &amp; Navigation</span><span class="chip">Control Systems Engineering</span><span class="chip">Robot Mechanics &amp; Control</span><span class="chip">Reinforcement Learning</span><span class="chip">Pattern Recognition &amp; Computer Vision</span><span class="chip">Human-Robot Interaction</span><span class="chip">Neuromechanical Simulation</span>
+            </div>
+          </div>
+        </li>
+        <li class="reveal">
+          <div class="when">Oct 2022 &ndash; Jan 2023</div>
+          <div class="what">
+            <h3>Research Intern</h3>
+            <div class="org">Defence Research &amp; Development Laboratory (DRDL) &middot; Hyderabad, India</div>
+            <ul>
+              <li>Designed a state-feedback gain matrix for DC-motor control in MATLAB, choosing damping ratio and natural frequency to meet response-time and steady-state requirements.</li>
+              <li>Implemented pole placement and PID, then iterated on a hardware-in-the-loop bench with senior engineers: about 35% better stability and about 20% faster response.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="reveal">
+          <div class="when">2019 &ndash; 2023</div>
+          <div class="what">
+            <h3>Bachelor of Technology, Electrical &amp; Electronics Engineering</h3>
+            <div class="org">CVR College of Engineering &middot; Hyderabad, India</div>
+            <p>Electrical systems, control theory, signals and systems, instrumentation and transducers, and embedded hardware.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" id="skills" aria-labelledby="skills-title">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="eyebrow">05 / Skills</span><h2 id="skills-title">Tools I use.</h2></div>
+        <p>Grouped by area. Each one is used in at least one project above or was used hands-on in a lab.</p>
+      </div>
+      <div class="skills">{{SKILLS}}
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contact" aria-labelledby="contact-title">
+    <div class="wrap contact">
+      <div>
+        <span class="eyebrow">06 / Contact</span>
+        <h2 id="contact-title">Building robots?<br>Let&rsquo;s talk.</h2>
+        <p>I&rsquo;m looking for full-time roles in robotics, controls, embedded systems and test &amp; validation, in Boston or anywhere I can relocate to. Email is the fastest way to reach me.</p>
+        <div class="cta" style="margin-top:24px">
+          <a class="btn primary" href="mailto:polagoni.m@northeastern.edu">{{ICON_MAIL}}polagoni.m@northeastern.edu</a>
+        </div>
+      </div>
+      <div class="channels">
+        <a class="channel" href="mailto:polagoni.m@northeastern.edu">{{ICON_MAIL}}<span>Email</span><b>polagoni.m@northeastern.edu</b></a>
+        <a class="channel" href="tel:+16176022931">{{ICON_PHONE}}<span>Phone</span><b>+1 (617) 602-2931</b></a>
+        <a class="channel" href="https://linkedin.com/in/mayank-goud" target="_blank" rel="noopener">{{ICON_LINKEDIN}}<span>LinkedIn</span><b>in/mayank-goud</b></a>
+        <a class="channel" href="https://github.com/polagoni-m" target="_blank" rel="noopener">{{ICON_CODE}}<span>GitHub</span><b>@polagoni-m</b></a>
+        <a class="channel" href="resume.pdf" target="_blank" rel="noopener">{{ICON_DOWNLOAD}}<span>Résumé</span><b>PDF</b></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Mayank Goud Polagoni</span>
+    <span>Boston, MA &middot; 42.36&deg; N, 71.06&deg; W</span>
+  </div>
+</footer>
+<script src="assets/site.js?v={{V_JS}}" defer></script>
+</body>
+</html>
