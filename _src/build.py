@@ -1,4 +1,5 @@
 """Builds index.html from projects.json + media/. Run: python _src/build.py"""
+import os
 import hashlib
 import html
 import json
@@ -339,6 +340,8 @@ VARIANTS = [("template.html", "index.html"), ("template_404.html", "404.html"),
             ("template_d.html", "alt_versions/version-d.html"),
             ("template_404_b.html", "alt_versions/404-b.html"), ("template_404_c.html", "alt_versions/404-c.html"),
             ("template_404_d.html", "alt_versions/404-d.html")]
+if not os.environ.get("BUILD_ALT"):  # B/C/D are retired; set BUILD_ALT=1 to render them
+    VARIANTS = VARIANTS[:2]
 
 
 def extra_fragments(projects, reel_list, counts):
