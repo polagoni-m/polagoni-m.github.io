@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found · Mayank Goud Polagoni</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<script>(function(){var d=document.documentElement;try{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";d.setAttribute("data-theme",t)}catch(e){}d.classList.add("js")})()</script>
+{{> fonts}}
+<link rel="stylesheet" href="assets/site.css?v={{V_SITE_CSS}}">
+<style>
+.nf{min-height:100svh;display:grid;place-items:center;padding:40px 24px;position:relative;overflow:hidden}
+.nf-in{position:relative;z-index:1;max-width:720px}
+.nf-k{font:500 13px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.nf h1{font-size:clamp(88px,18vw,200px);line-height:.85;letter-spacing:-.06em;margin:18px 0 10px;font-weight:800}
+.nf h1 i{font-style:normal;color:var(--accent)}
+.nf p{color:var(--muted);font-size:18px;max-width:52ch;margin:0 0 28px}
+.nf code{font:500 14px var(--mono);color:var(--text);background:var(--surface-2);padding:2px 6px;border-radius:6px;word-break:break-all}
+.nf .cta{display:flex;flex-wrap:wrap;gap:12px}
+.nf-grid{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;opacity:.35;mask-image:radial-gradient(circle at 70% 40%,#000,transparent 70%)}
+</style>
+</head>
+<body>
+<main class="nf">
+  <div class="nf-grid" aria-hidden="true"></div>
+  <div class="nf-in">
+    <span class="nf-k">Localization lost</span>
+    <h1>404<i>.</i></h1>
+    <p>No page at <code id="nf-path">this address</code>. The map has no pose for it. Everything is reachable from home.</p>
+    <div class="cta">
+      <a class="btn primary" href="/">Back to the site</a>
+      <a class="btn ghost" href="/#projects">See the projects</a>
+      <a class="btn ghost" href="/resume.pdf">Résumé</a>
+    </div>
+  </div>
+</main>
+<script>document.getElementById("nf-path").textContent = location.pathname;</script>
+</body>
+</html>

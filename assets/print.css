@@ -1,0 +1,56 @@
+/* Print: a plain, ink-friendly one-column version of whichever layout is printed. */
+@page { margin: 14mm 12mm; }
+html, body { background: #fff !important; color: #111 !important; }
+html { --bg:#fff; --bg-2:#fff; --surface:#fff; --text:#111; --muted:#333; --faint:#555; --line:#bbb; --line-2:#999; --ink:#111; --paper:#fff; }
+* { box-shadow: none !important; text-shadow: none !important; animation: none !important; transition: none !important; }
+body * { color: #111 !important; background: transparent !important; border-color: #bbb !important; opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+
+/* chrome and motion that mean nothing on paper */
+header.nav, .intro, .cursor, .cursor-label, .scroll-cue, .marquee, canvas, video, .kbar-btn, .sound-btn, .toast,
+.showreel, .hero-shade, .letterbox, .reel-dots, .now-showing, .reel-progress, .reel-nav, .tl-line, .monitor,
+#feeds, .feeds, dialog, .kbar, .help, .filters, .filter-status, button, .scene-media, .scene-shade, .slide-media, .media, .thumb,
+.pnl canvas, .sysbar, .skip, noscript, .ns-poster { display: none !important; }
+
+/* layout: single column, nothing pinned or sticky */
+.hero, .scene, .scene-stick, .reel, .reel-pin, .track { height: auto !important; min-height: 0 !important; position: static !important; overflow: visible !important; display: block !important; }
+.wrap { max-width: none !important; padding: 0 !important; }
+section { padding: 10pt 0 !important; margin: 0 !important; }
+.grid, #project-grid, .tiles, .areas, .courses, .dash, .bom, .skills { display: block !important; }
+h1 { font-size: 26pt !important; line-height: 1.05 !important; margin: 0 0 6pt !important; letter-spacing: -.02em !important; }
+h1 * { transform: none !important; }
+h2 { font-size: 15pt !important; margin: 10pt 0 4pt !important; break-after: avoid; }
+h3 { font-size: 11.5pt !important; margin: 0 0 2pt !important; break-after: avoid; }
+p, li, td { font-size: 9.5pt !important; line-height: 1.4 !important; }
+.lede { font-size: 11pt !important; }
+
+/* one compact block per project */
+.card, .slide, .row, li { break-inside: avoid; page-break-inside: avoid; }
+.card { border: 0 !important; border-top: 1px solid #bbb !important; border-radius: 0 !important; padding: 6pt 0 !important; margin: 0 !important; }
+.metrics { display: flex !important; flex-wrap: wrap; gap: 4pt 14pt; border: 0 !important; margin: 3pt 0 !important; padding: 0 !important; }
+.metrics div { padding: 0 !important; border: 0 !important; }
+.metrics b { font-size: 10pt !important; }
+.metrics span { font-size: 8.5pt !important; }
+.tags, .chips { display: block !important; }
+.tags li, .chip { display: inline !important; border: 0 !important; padding: 0 6pt 0 0 !important; font-size: 8.5pt !important; }
+
+/* links: show where repo and contact links go */
+a { text-decoration: none !important; }
+a[href^="https://github.com/"]::after, a[href^="mailto:"]::after, a[href^="https://www.linkedin.com/"]::after { content: " (" attr(href) ")"; font-size: 8pt; font-weight: 400; word-break: break-all; }
+a[href^="mailto:"]::after { content: ""; }
+table { border-collapse: collapse; width: 100%; }
+td, th { padding: 3pt 4pt !important; vertical-align: top; }
+footer { border-top: 1px solid #bbb !important; padding-top: 6pt !important; font-size: 8pt !important; }
+
+/* the demo reel/scenes/feeds repeat the project list: print the list once */
+#demos, .reel, .scenes, .hero .cta, .hero-row .cta, .readouts { display: none !important; }
+.metrics { overflow: visible !important; }
+.metrics div { padding-left: 1pt !important; }
+/* print every project, including the ones collapsed behind "Explore more projects" */
+.card[hidden] { display: block !important; }
+tr.row[hidden], tr.card[hidden] { display: table-row !important; }
+a::after { text-transform: none !important; letter-spacing: 0 !important; }
+/* HUD table rows open in-page; on paper, spell out where each repo lives */
+td.c-id::before { content: "github.com/polagoni-m/"; font-size: 7pt; display: block; }
+/* HUD: keep the table a table; drop the live-widget panels and media column */
+tbody#project-grid { display: table-row-group !important; }
+.pnl:has(canvas), .pnl:has(.readout), td.c-s, th.c-s, thead th:last-child { display: none !important; }
