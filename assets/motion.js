@@ -19,7 +19,7 @@
   /* ---------- smooth scroll ---------- */
   var lenis = null;
   if (Lenis && fine) {
-    lenis = new Lenis({ duration: 1.15, easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); }, smoothWheel: true });
+    lenis = new Lenis({ lerp: 0.11, smoothWheel: true });
     window.__lenis = lenis;
     if (gsap && ST) {
       lenis.on("scroll", ST.update);
@@ -42,24 +42,28 @@
   }
 
   /* ---------- scroll progress ---------- */
-  var prog = $(".progress i");
+  var prog = $(".progress i"), pageH = 0;
   function progress() {
-    var h = document.documentElement.scrollHeight - innerHeight;
-    if (prog) prog.style.setProperty("--p", h > 0 ? Math.min(1, scrollY / h) : 0);
+    if (prog) prog.style.transform = "scaleX(" + (pageH > 0 ? Math.min(1, scrollY / pageH) : 0).toFixed(4) + ")";
   }
-  addEventListener("scroll", progress, { passive: true }); progress();
+  function measure() { pageH = document.documentElement.scrollHeight - innerHeight; progress(); }
+  if ("ResizeObserver" in window) new ResizeObserver(measure).observe(document.body);
+  addEventListener("resize", measure, { passive: true });
+  addEventListener("scroll", progress, { passive: true }); measure();
 
   /* ---------- cursor ---------- */
   if (fine) {
     doc.classList.add("has-cursor");
     var cur = $(".cursor"), label = $(".cursor-label"), mx = innerWidth / 2, my = innerHeight / 2, cx = mx, cy = my;
-    addEventListener("pointermove", function (e) { mx = e.clientX; my = e.clientY; }, { passive: true });
-    (function loop() {
+    var curRaf = 0;
+    addEventListener("pointermove", function (e) { mx = e.clientX; my = e.clientY; if (!curRaf) curRaf = requestAnimationFrame(loop); }, { passive: true });
+    function loop() {
       cx += (mx - cx) * 0.2; cy += (my - cy) * 0.2;
       cur.style.transform = "translate(" + cx + "px," + cy + "px)";
       cur.style.setProperty("--dx", (mx - cx) + "px"); cur.style.setProperty("--dy", (my - cy) + "px");
-      requestAnimationFrame(loop);
-    })();
+      curRaf = Math.abs(mx - cx) + Math.abs(my - cy) > .2 ? requestAnimationFrame(loop) : 0;
+    }
+    loop();
     document.addEventListener("pointerover", function (e) {
       var t = e.target;
       var card = t.closest(".card, .slide-media");
@@ -203,18 +207,16 @@
   mm.add("(min-width: 1021px)", function () {
     reel.classList.add("pinned");
     var dist = function () { return Math.max(0, track.scrollWidth - innerWidth); };
+    var fit = function () { reel.style.height = (innerHeight + dist()) + "px"; };
+    fit(); ST.addEventListener("refreshInit", fit);
+    // Lenis already smooths the scroll, so the track follows it exactly: no second easing, no pin jump
     var tw = gsap.to(track, {
-      x: function () { return -dist(); }, ease: "none",
+      x: function () { return -dist(); }, ease: "none", force3D: true,
       scrollTrigger: {
-        trigger: reel, pin: ".reel-pin", start: "top top", end: function () { return "+=" + dist(); },
-        scrub: 0.8, invalidateOnRefresh: true, anticipatePin: 1,
-        onUpdate: function (s) { bar.style.setProperty("--p", s.progress); }
+        trigger: reel, start: "top top", end: function () { return "+=" + dist(); },
+        scrub: true, invalidateOnRefresh: true,
+        onUpdate: function (s) { bar.style.transform = "scaleX(" + s.progress.toFixed(4) + ")"; }
       }
-    });
-    $$(".slide-media", track).forEach(function (m) {
-      var inner = m.querySelector("video, img");
-      if (inner) gsap.fromTo(inner, { scale: 1.18 }, { scale: 1, ease: "none",
-        scrollTrigger: { trigger: m, containerAnimation: tw, start: "left right", end: "center center", scrub: true } });
     });
     // keyboard: bring a focused slide into view by scrolling to its point in the pinned range
     var onFocus = function (e) {
@@ -224,10 +226,9 @@
       var y = st.start + (st.end - st.start) * (x / d);
       if (window.__lenis) window.__lenis.scrollTo(y, { immediate: true }); else window.scrollTo(0, y);
       ST.update();
-      var lag = st.getTween && st.getTween(); if (lag) lag.progress(1);   // skip the scrub catch-up
     };
     track.addEventListener("focusin", onFocus);
-    return function () { track.removeEventListener("focusin", onFocus); reel.classList.remove("pinned"); gsap.set(track, { clearProps: "transform" }); };
+    return function () { track.removeEventListener("focusin", onFocus); ST.removeEventListener("refreshInit", fit); reel.style.height = ""; bar.style.transform = ""; reel.classList.remove("pinned"); gsap.set(track, { clearProps: "transform" }); };
   });
   mm.add("(max-width: 1020px)", function () {
     var f = function () { var m = track.scrollWidth - track.clientWidth; bar.style.setProperty("--p", m > 0 ? track.scrollLeft / m : 0); };

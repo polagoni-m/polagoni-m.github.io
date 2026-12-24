@@ -8,7 +8,23 @@
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
 
   /* ---------- intro ---------- */
+  // first visit: while the intro counter runs, draw one of each kind of block invisibly behind it,
+  // so the graphics card has its shaders ready before the first scroll
+  var warm = null;
+  function warmUp() {
+    if (reduce || saveData) return;
+    warm = document.createElement("div"); warm.className = "warm"; warm.setAttribute("aria-hidden", "true"); warm.inert = true;
+    [".marquee", ".stats", ".reel-head", ".slide", ".area", ".card", ".head", ".timeline", ".skill", "details.course", ".channel", ".contact h2", ".reel-bar", "footer"].forEach(function (q) {
+      var el = $(q); if (!el) return;
+      var c = el.cloneNode(true);
+      [c].concat($$("*", c)).forEach(function (n) { n.removeAttribute("id"); n.removeAttribute("hidden"); if (n.classList.contains("reveal")) n.classList.add("in"); });
+      $$("video", c).forEach(function (v) { var i = new Image(); i.src = v.getAttribute("data-poster") || ""; v.parentNode.replaceChild(i, v); });
+      warm.appendChild(c);
+    });
+    document.body.appendChild(warm);
+  }
   function introDone() {
+    if (warm) { document.body.removeChild(warm); warm = null; }
     doc.classList.remove("booting");
     doc.setAttribute("data-intro", "done");
     window.dispatchEvent(new Event("intro:done"));
@@ -17,6 +33,7 @@
   if (doc.classList.contains("booting") && intro) {
     try { sessionStorage.setItem("booted", "1"); } catch (e) {}
     var n = $("#intro-n"), bar = $(".intro-bar"), t0 = performance.now(), dur = 900;
+    requestAnimationFrame(warmUp);
     (function tick(now) {
       var p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
       n.textContent = Math.round(e * 100);
@@ -114,17 +131,29 @@
     $$("video[data-poster]").forEach(function (v) { po.observe(v); });
   } else $$("video[data-poster]").forEach(setPoster);
   if (hasIO) {
+    // fetch a clip well before it is needed, so nothing has to start up while it scrolls into view
+    if (autoplay) {
+      var lo = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          lo.unobserve(e.target); setPoster(e.target);
+          var v = e.target, go = function () { loadVideo(v); };
+          if ("requestIdleCallback" in window) requestIdleCallback(go, { timeout: 700 }); else go();
+        });
+      }, { rootMargin: "700px 900px 700px 900px" });
+      $$("video.lazyvid").forEach(function (v) { lo.observe(v); });
+    }
     var vo = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         var v = e.target;
-        if (e.isIntersecting) {
+        if (e.intersectionRatio >= .2) {
           setPoster(v);
           if (!autoplay) return;
           loadVideo(v);
           var p = v.play(); if (p && p.catch) p.catch(function () {});
         } else if (!v.paused) v.pause();
       });
-    }, { rootMargin: "200px 0px 200px 0px", threshold: 0.01 });
+    }, { threshold: [0, .2] });
     $$("video.lazyvid").forEach(function (v) { vo.observe(v); });
   }
 
@@ -147,6 +176,15 @@
       c.hidden = !visible;
       if (visible) { shown++; c.classList.add("in"); }
     });
+    // rhythm of the grid: one wide card, a pair, a row of three, and again
+    var vis = cards.filter(function (c) { return !c.hidden; }), at = 0, row = 0, wideN = 0;
+    while (at < vis.length) {
+      var size = Math.min([1, 2, 3][row++ % 3], vis.length - at);
+      for (var j = 0; j < size; j++, at++) {
+        vis[at].classList.remove("w1", "w2", "w3", "flip"); vis[at].classList.add("w" + size);
+        if (size === 1 && wideN++ % 2) vis[at].classList.add("flip");
+      }
+    }
     if (moreBtn) moreBtn.parentNode.hidden = current !== "all" || expanded;
     if (status) status.textContent = current === "all" ? "Showing featured builds" : "Showing " + labelOf(current) + " projects";
     if (filterLabel) filterLabel.textContent = current === "all" ? (expanded ? "All projects" : "Featured builds") : labelOf(current);
@@ -191,6 +229,27 @@
   if (moreBtn) moreBtn.addEventListener("click", function () { expanded = true; apply(true); });
   apply(false);
 
+  /* ---------- areas: a matching demo plays inside the tile on hover ---------- */
+  if (!reduce && !saveData && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    var used = {};
+    buttons.forEach(function (b) {
+      var f = b.getAttribute("data-filter").split(" ");
+      var hits = cards.filter(function (c) { return $("video", c) && c.getAttribute("data-areas").split(" ").some(function (a) { return f.indexOf(a) !== -1; }); });
+      var pick = hits.filter(function (c) { return !used[c.id]; })[0] || hits[0], v = null;
+      if (!pick) return;
+      used[pick.id] = 1;
+      b.addEventListener("pointerenter", function () {
+        if (!v) {
+          v = $("video", pick).cloneNode(true); v.className = "peek"; v.muted = true;
+          v.removeAttribute("aria-label"); v.setAttribute("aria-hidden", "true"); v.removeAttribute("data-loaded");
+          b.insertBefore(v, b.firstChild); setPoster(v);
+        }
+        loadVideo(v); var p = v.play(); if (p && p.catch) p.catch(function () {});
+      });
+      b.addEventListener("pointerleave", function () { if (v) v.pause(); });
+    });
+  }
+
   /* ---------- detail dialog ---------- */
   var dlg = $("#detail"), data = {};
   try { data = JSON.parse($("#detail-data").textContent); } catch (e) {}
@@ -202,6 +261,27 @@
       (c.caption ? "<figcaption>" + esc(c.caption) + "</figcaption>" : "") + "</figure>";
   }
   var lastFocus = null;
+  // the clicked video grows into the detail page (View Transitions; other browsers keep the plain fade)
+  function openFrom(repo, box) {
+    var v = box && $("video", box), shot = "", at = 0;
+    if (!document.startViewTransition || reduce || !v || dlg.open) return openDetail(repo);
+    if (v.readyState >= 2) try {
+      var k = document.createElement("canvas"); k.width = 960; k.height = Math.round(960 * v.videoHeight / v.videoWidth);
+      k.getContext("2d").drawImage(v, 0, 0, k.width, k.height); shot = k.toDataURL("image/jpeg", .85); at = v.currentTime;
+    } catch (e) {}
+    box.style.viewTransitionName = "demo";
+    doc.classList.add("vt");
+    var t = document.startViewTransition(function () {
+      box.style.viewTransitionName = "";
+      openDetail(repo);
+      var big = $(".d-media video", dlg);
+      if (!big) return;
+      big.style.viewTransitionName = "demo";
+      if (shot) { big.poster = shot; big.addEventListener("loadedmetadata", function () { if (at < big.duration) big.currentTime = at; }, { once: true }); }
+    });
+    t.finished.finally(function () { doc.classList.remove("vt"); var b = $(".d-media video", dlg); if (b) b.style.viewTransitionName = ""; });
+  }
+  function boxOf(el) { var c = el.closest(".card, .slide"); return c && $(".thumb, .slide-media", c); }
   function openDetail(repo, push) {
     var p = data[repo];
     if (!p || !dlg) return;
@@ -251,9 +331,9 @@
   }
   document.addEventListener("click", function (e) {
     var b = e.target.closest(".open-detail");
-    if (b) { e.preventDefault(); openDetail(b.getAttribute("data-repo")); return; }
+    if (b) { e.preventDefault(); openFrom(b.getAttribute("data-repo"), boxOf(b)); return; }
     var c = e.target.closest(".card");
-    if (c && !e.target.closest("a,button")) openDetail(c.getAttribute("data-repo"));
+    if (c && !e.target.closest("a,button")) openFrom(c.getAttribute("data-repo"), boxOf(c));
   });
   function fromHash() {
     var m = location.hash.match(/^#p\/([\w.-]+)$/);

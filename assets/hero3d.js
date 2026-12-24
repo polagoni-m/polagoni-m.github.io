@@ -1,9 +1,12 @@
 // Hero scene: a 4-DOF arm that reaches for the cursor inside a LiDAR point-cloud room.
-// Loaded only on wide screens with a fine pointer, WebGL, and motion allowed; otherwise the 2D scan stays.
+// Wide screens: behind the headline, following the cursor. Phones and tablets: its own panel, following touch.
+// Needs WebGL and motion allowed; otherwise the 2D scan stays.
 const doc = document.documentElement;
 const host = document.getElementById("hero3d");
-const ok = host && !doc.classList.contains("reduce") && innerWidth > 1020 &&
-  matchMedia("(hover: hover) and (pointer: fine)").matches &&
+const compact = innerWidth <= 1020;
+const able = compact ? (navigator.hardwareConcurrency || 4) >= 4 && (navigator.deviceMemory || 4) >= 3
+  : matchMedia("(hover: hover) and (pointer: fine)").matches;
+const ok = host && !doc.classList.contains("reduce") && able &&
   !(navigator.connection && navigator.connection.saveData) && (() => {
     try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) { return false; }
   })();
@@ -16,6 +19,7 @@ if (ok) {
 
 function init(THREE) {
   const hero = document.querySelector(".hero");
+  if (compact) { doc.classList.add("has3d"); hero.classList.add("with3d"); }
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -59,9 +63,9 @@ function init(THREE) {
   const pmat = new THREE.ShaderMaterial({
     transparent: true, depthWrite: false,
     uniforms: { uTime: { value: 0 }, uPR: { value: renderer.getPixelRatio() }, uOrigin: { value: new THREE.Vector3(3.6, 0, 0.4) },
-      uBase: { value: col("--cyan") }, uHot: { value: col("--accent") }, uAlpha: { value: 1 } },
+      uBase: { value: col("--cyan") }, uHot: { value: col("--accent") }, uAlpha: { value: 1 }, uReach: { value: 0 } },
     vertexShader: `
-      uniform float uTime, uPR; uniform vec3 uOrigin; attribute float aRand;
+      uniform float uTime, uPR, uReach; uniform vec3 uOrigin; attribute float aRand;
       varying float vHit; varying float vFade;
       void main(){
         vec2 d = position.xz - uOrigin.xz;
@@ -70,16 +74,18 @@ function init(THREE) {
         float diff = mod(sweep - ang + 12.5663706, 6.2831853);
         vHit = exp(-diff * 1.4);
         float dist = length(d);
-        vFade = smoothstep(15.0, 3.0, dist) * (0.55 + 0.45 * aRand);
+        float front = exp(-pow((dist - uReach) / 0.55, 2.0)) * step(uReach, 17.5);   // first scan rolls outward and builds the room
+        vHit = max(vHit * step(17.5, uReach), front);
+        vFade = smoothstep(16.0, 3.0, dist) * (0.6 + 0.4 * aRand) * smoothstep(uReach + 0.2, uReach - 0.4, dist);
         vec4 mv = modelViewMatrix * vec4(position, 1.0);
-        gl_PointSize = (2.8 + vHit * 2.8) * uPR * (6.0 / -mv.z);
+        gl_PointSize = (3.2 + vHit * 3.2) * uPR * (6.0 / -mv.z);
         gl_Position = projectionMatrix * mv;
       }`,
     fragmentShader: `
       uniform vec3 uBase, uHot; uniform float uAlpha; varying float vHit; varying float vFade;
       void main(){
         vec2 c = gl_PointCoord - 0.5; if (dot(c, c) > 0.25) discard;
-        gl_FragColor = vec4(mix(uBase, uHot, vHit), (0.34 + 0.66 * vHit) * vFade * uAlpha);
+        gl_FragColor = vec4(mix(uBase, uHot, vHit), (0.46 + 0.54 * vHit) * vFade * uAlpha);
       }`,
   });
   const cloud = new THREE.Points(pg, pmat);
@@ -156,7 +162,7 @@ function init(THREE) {
   let lastMove = -1e9, mouse = { x: 0, y: 0 };
   addEventListener("pointermove", (e) => {
     const r = host.getBoundingClientRect();
-    if (e.clientY > r.bottom) return;
+    if (e.clientY > r.bottom || e.clientY < r.top) return;
     ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     mouse.x = ndc.x; mouse.y = ndc.y;
     lastMove = performance.now();
@@ -177,8 +183,11 @@ function init(THREE) {
   }
 
   /* ---------- sizing / scroll / theme ---------- */
+  let lastW = 0, lastH = 0;
   function size() {
     const w = host.clientWidth, h = host.clientHeight;
+    if (!w || !h || (w === lastW && h === lastH)) return;   // the phone address bar fires resize without changing the panel
+    lastW = w; lastH = h;
     renderer.setSize(w, h, false);
     camera.aspect = w / h; camera.updateProjectionMatrix();
   }
@@ -201,20 +210,38 @@ function init(THREE) {
   new IntersectionObserver((es) => { visible = es[0].isIntersecting; if (visible && !raf) raf = requestAnimationFrame(loop); }).observe(hero);
   document.addEventListener("visibilitychange", () => { if (!document.hidden && visible && !raf) raf = requestAnimationFrame(loop); });
 
-  const camBase = new THREE.Vector3(1.0, 1.8, 8.4), look = new THREE.Vector3(2.2, -0.3, -0.5);
+  const camBase = compact ? new THREE.Vector3(2.7, 1.5, 6.6) : new THREE.Vector3(1.0, 1.8, 8.4);
+  const look = compact ? new THREE.Vector3(3.6, 0.0, 0) : new THREE.Vector3(2.2, -0.3, -0.5);
   let cam = { x: 0, y: 0 };
+  // measure real frame time; if the device cannot keep up, render fewer pixels, then half the points
+  let prev = 0, slow = 0, seen = 0, level = 0;
+  function adapt(t) {
+    const dt = t - prev; prev = t;
+    if (dt <= 0 || dt > 250) return;
+    seen++; if (dt > 21) slow++;
+    if (seen < 60) return;
+    if (slow > 20 && level < 3) {
+      level++;
+      if (level < 3) { renderer.setPixelRatio(level === 1 ? 1 : 0.75); lastW = 0; size(); pmat.uniforms.uPR.value = renderer.getPixelRatio(); }
+      else pg.setDrawRange(0, 0 | pts.length / 6);
+    }
+    seen = slow = 0;
+  }
+  const tp = new THREE.Vector3();
   function loop(t) {
     raf = 0;
     if (!visible || document.hidden) return;
+    adapt(t);
     const p = Math.min(1, Math.max(0, scrollY / (hero.offsetHeight || 1)));
     cam.x += (mouse.x - cam.x) * 0.04; cam.y += (mouse.y - cam.y) * 0.04;
     camera.position.set(camBase.x + cam.x * 0.6, camBase.y + cam.y * 0.35 + p * 2.6, camBase.z - p * 1.6);
     camera.lookAt(look.x, look.y - p * 0.8, look.z);
     pmat.uniforms.uTime.value = (t - t0) / 1000;
+    pmat.uniforms.uReach.value = Math.min(18, Math.pow(Math.max(0, t - t0) / 1000, 1.5) * 4.2);
     aim(t); solve();
     marker.position.copy(tgt); marker.lookAt(camera.position);
     arm.updateMatrixWorld(true);
-    const tp = tip.getWorldPosition(new THREE.Vector3());
+    tip.getWorldPosition(tp);
     if (!trailInit) { for (let i = 0; i < TN; i++) tpos.set([tp.x, tp.y, tp.z], i * 3); trailInit = true; }
     tpos.copyWithin(3, 0, (TN - 1) * 3); tpos[0] = tp.x; tpos[1] = tp.y; tpos[2] = tp.z;
     tg.attributes.position.needsUpdate = true;

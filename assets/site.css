@@ -46,7 +46,7 @@ p a,.link{color:var(--accent);text-decoration:underline;text-underline-offset:3p
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
   background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
   background-size:64px 64px;mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 15%,transparent 70%);opacity:.6}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:300;opacity:.035;mix-blend-mode:overlay;
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:300;opacity:.022;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
 /* ---------- intro ---------- */
@@ -197,7 +197,7 @@ section.block{padding:120px 0;position:relative}
 .slide-media{position:relative;margin:0;background:#000;aspect-ratio:16/10;overflow:hidden}
 .slide-media video,.slide-media img{width:100%;height:100%;object-fit:cover}
 .slide-media.contain img{object-fit:contain;background:#fff;padding:16px}
-.slide-media figcaption{position:absolute;left:14px;bottom:14px;font:500 11.5px/1 var(--mono);color:#fff;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);
+.slide-media figcaption{position:absolute;left:14px;bottom:14px;font:500 11.5px/1 var(--mono);color:#fff;background:rgba(0,0,0,.72);
   padding:7px 10px;border-radius:999px;letter-spacing:.02em}
 .slide-copy{padding:30px 30px 26px;display:flex;flex-direction:column;gap:14px;min-width:0}
 .slide-n{font-size:12px;color:var(--faint)}
@@ -212,7 +212,7 @@ section.block{padding:120px 0;position:relative}
 .reel-bar i{display:block;height:100%;background:var(--accent);transform-origin:left;transform:scaleX(var(--p,0))}
 /* pinned horizontal mode (motion.js adds .pinned on wide screens) */
 .reel.pinned{padding:0}
-.reel.pinned .reel-pin{height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;overflow:clip;padding-top:66px}
+.reel.pinned .reel-pin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;overflow:clip;padding-top:66px}
 .reel.pinned .reel-track{overflow:visible;scroll-snap-type:none;will-change:transform;width:max-content}
 .reel.pinned .reel-head{margin-bottom:28px}
 .reel.pinned .slide{width:min(1000px,72vw)}
@@ -399,7 +399,6 @@ html.dlg-open{overflow:hidden}
   .filters::-webkit-scrollbar{display:none}
   .filters button{flex:none}
   section.block{padding:84px 0}
-  .reel{padding-top:84px}
   .reel-track{padding:0 20px 8px;gap:14px}
   .slide{width:88vw;border-radius:18px}
   .slide-copy{padding:20px}
@@ -444,3 +443,73 @@ html:not(.js) button.open-detail:not(.readout){display:none}
 @media print{.next-cue{display:none}}
 
 #filter-clear[hidden]{display:none}
+
+/* ==================== visual polish ==================== */
+.hero h1 .line{padding-bottom:.2em;margin-bottom:-.14em}
+
+/* ---------- projects: mixed sizes ---------- */
+@media (min-width:1021px){
+  .grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+  .card{grid-column:span 2}
+  .card.w2{grid-column:span 3}
+  .card.w1{grid-column:1/-1;display:grid;grid-template-columns:1.62fr 1fr;align-items:stretch}
+  .card.w1[hidden]{display:none}
+  .card.w1 .thumb{border:0;align-self:center;height:auto;aspect-ratio:16/9;margin:22px 0 22px 22px;border-radius:14px}
+  .card.w1.flip .thumb{margin:22px 22px 22px 0}
+  .card.w1 .body{padding:34px 34px 26px;justify-content:center}
+  .card.w1 .links{margin-top:10px}
+  .card.w1 h3{font-size:30px;line-height:1.08;letter-spacing:-.035em;margin-bottom:10px}
+  .card.w1 p{font-size:15.5px}
+  .card.w1.flip{grid-template-columns:1fr 1.62fr}
+  .card.w1.flip .thumb{order:2}
+  .card.w2 h3{font-size:22px;letter-spacing:-.025em}
+}
+@media (min-width:761px) and (max-width:1020px){.card.w1{grid-column:1/-1}}
+.card .thumb video,.card .thumb img{scale:1.12;transition:transform .8s var(--ease),scale 1.4s var(--ease)}
+.card.in .thumb video,.card.in .thumb img{scale:1}
+
+/* ---------- areas: demo inside the tile ---------- */
+.area>*:not(.peek){position:relative;z-index:2}
+.area>.area-n{position:absolute}
+.area .peek{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:0;scale:1.12;transition:opacity .5s,scale 1.2s var(--ease);
+  -webkit-mask-image:linear-gradient(100deg,transparent 8%,rgba(0,0,0,.35) 45%,#000);mask-image:linear-gradient(100deg,transparent 8%,rgba(0,0,0,.35) 45%,#000)}
+.area:hover .peek{opacity:.6;scale:1}
+.area:hover p,.area:hover h3{text-shadow:0 0 14px var(--bg),0 0 6px var(--bg)}
+.area:hover p{color:var(--text)}
+
+/* ---------- detail opens out of the video ---------- */
+::view-transition-group(demo){animation-duration:.62s;animation-timing-function:cubic-bezier(.22,1,.36,1);z-index:10}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.4s}
+::view-transition-old(demo),::view-transition-new(demo){height:100%;width:100%;object-fit:cover}
+.vt #detail[open] .d-in{animation:none}
+
+/* ---------- first-visit shader warm-up, behind the intro ---------- */
+.warm{position:fixed;left:0;top:0;width:300vw;height:300vh;transform:scale(.3334);transform-origin:0 0;z-index:249;overflow:hidden;opacity:.002;pointer-events:none;columns:4;column-gap:8px;column-fill:auto}
+.warm>*{width:auto!important;break-inside:avoid;margin-bottom:8px}
+
+/* ---------- small screens ---------- */
+@media (max-width:1020px){
+  .hero.with3d #hero3d{position:relative;inset:auto;order:2;height:min(74vw,360px);width:100%;z-index:0;margin-top:-18px}
+  .hero.with3d{flex-direction:column;align-items:stretch}
+  .has3d .hero .panel{display:none}
+  .has3d .hero-in{gap:0}
+  .has3d .hero-note{display:none}
+}
+@media (max-width:760px){
+  .nav .wrap{gap:8px}
+  .brand{white-space:nowrap;gap:8px}
+  .nav .sound-btn{display:none}
+  .reel{padding-top:84px}
+  .has3d .hero{padding-bottom:20px}
+  .has3d .scroll-cue{display:none}
+}
+@media (max-width:1020px){
+  body::after{display:none}
+  .card .thumb video,.card .thumb img{scale:1;transition:none}
+}
+/* demo captions sit under the video, so they never cover it */
+.slide-media{aspect-ratio:auto;background:var(--surface);display:flex;flex-direction:column}
+.slide-media video,.slide-media img{flex:none;height:auto;aspect-ratio:16/9;background:#000}
+.slide-media figcaption{position:static;background:none;border-radius:0;color:var(--muted);padding:14px 18px;line-height:1.5}
+.reel.pinned .slide-media{height:auto}
+.reel.pinned .slide-media video,.reel.pinned .slide-media img{aspect-ratio:auto;height:min(54vh,560px)}

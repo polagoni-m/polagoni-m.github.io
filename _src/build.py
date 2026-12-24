@@ -268,7 +268,7 @@ def video_tag(c, cls):
 def media_html(p, clips, fig):
     if clips:
         note = f'<span class="clip-note">{e(p["clip_note"])}</span>' if p.get("clip_note") else ""
-        return f'<div class="thumb vid">{video_tag(clips[0], "lazyvid")}<span class="live">{ICON["play"]}demo</span>{note}</div>'
+        return f'<div class="thumb vid">{video_tag(clips[0], "lazyvid")}{note}</div>'
     if fig:
         cls = "thumb contain" if p.get("contain") else "thumb"
         return (f'<div class="{cls}"><img src="{e(fig)}" alt="{e(p.get("alt", p["title"]))}" '
