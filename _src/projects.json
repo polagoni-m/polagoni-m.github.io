@@ -58,11 +58,11 @@
      "87.50"
     ],
     [
-     "latency FP32 → TensorRT FP16",
+     "latency PyTorch FP32 → TensorRT FP16",
      "35.9 → 11.0 ms"
     ],
     [
-     "FP16 boxes matching FP32",
+     "of FP32 boxes matched after FP16 conversion",
      "98.5%"
     ]
    ],
@@ -763,8 +763,8 @@
    "summary": "MPPI for a differential-drive robot whose collision cost comes from a Gaussian-process occupancy model learned online from 2D LiDAR (750-point buffer), compared with vanilla MPPI on three maps.",
    "metrics": [
     [
-     "reached the goal, with no prior map",
-     "3 of 3 maps"
+     "recorded runs reached the goal across 3 maps, with no prior map",
+     "9 of 9"
     ],
     [
      "sampled rollouts per step",
@@ -785,15 +785,8 @@
    "image": "images/p/gpmppi.webp",
    "contain": true,
    "alt": "GP-MPPI path through a cluttered map",
-   "report": "reports/gpmppi-report.pdf",
    "showcase": true,
-   "featured": true,
-   "more": [
-    [
-     "minimum clearance on the logged trial, GP-MPPI vs vanilla MPPI, which was given the true map",
-     "0.16 vs 0.26 m"
-    ]
-   ]
+   "featured": true
   },
   {
    "repo": "maglev-control",
