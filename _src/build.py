@@ -6,6 +6,8 @@ import json
 import pathlib
 import re
 
+import hardware
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "_src"
 DATA = json.loads((SRC / "projects.json").read_text(encoding="utf-8"))
@@ -36,22 +38,22 @@ ICON = {
 
 TILES = [
     ("controls", "Controls & estimation",
-     "PID and state-space design, MPC and LQR, EKF/UKF, system identification and motor control, from MATLAB/Simulink to C.",
+     "PID and state-space design, MPC, EKF/UKF, system identification and motor control, from MATLAB/Simulink to C.",
      '<path d="M3 17c3 0 3-10 6-10s3 10 6 10 3-6 6-6"/><path d="M3 21h18"/>'),
     ("embedded", "Embedded & firmware",
-     "Zephyr RTOS firmware, CAN, J1939 and UDS, embedded Linux with Buildroot, U-Boot and kernel drivers.",
+     "Zephyr RTOS firmware in C, CAN protocols, current and speed loops, fault handling, motor-driver electronics and software-in-the-loop tests.",
      '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>'),
     ("perception slam", "Perception & SLAM",
      "LiDAR-camera detection, tracking, LiDAR odometry with loop closure, and ONNX/TensorRT inference benchmarks.",
      '<circle cx="12" cy="12" r="3"/><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/>'),
     ("planning learning manipulation", "Planning & robot learning",
-     "MPPI and minimum-snap trajectories, multi-agent path finding, RL locomotion and imitation-learned manipulation.",
+     "MPPI and minimum-snap trajectories, multi-agent path finding, RL locomotion and perception-driven pick-and-place.",
      '<circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/><path d="M7 19c6 0 4-7 10-7M17 5c-5 0-5 3-8 5"/>'),
     ("test", "Test, validation & HIL",
-     "Requirements-traced tests, HIL/SIL benches, SCPI instrument drivers, SPC and reliability analysis, CI on every repo.",
+     "Requirements-traced tests, HIL/SIL benches, SCPI instrument drivers, SPC and reliability analysis, automated in CI.",
      '<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>'),
     ("automation hardware", "Automation & electrical",
-     "Motor-driver PCB design in KiCad, power-stage and current-loop firmware, SmallSat power systems and magnetic-levitation control.",
+     "PLC and robot-cell automation (IEC 61131-3, OPC UA, EtherNet/IP), grid protection, motor-driver PCB design and power electronics.",
      '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'),
 ]
 
@@ -102,8 +104,8 @@ MARQUEE = ["ROS 2", "Zephyr RTOS", "C++17", "PX4 SITL", "MoveIt 2", "GTSAM", "Mu
 
 DROP_README = {"plc-hmi-plant-sim", "robot-telemetry-net"}  # numbered clips replace the README loop
 
-REEL_ORDER = ["humanoid-wbc-rl", "av-perception-pipeline", "px4-offboard-autonomy", "multi-object-tracker",
-              "ros2-moveit-pick-place", "warehouse-fleet-orchestrator", "surgical-instrument-pose", "industrial-cell-it"]
+REEL_ORDER = ["humanoid-wbc-rl", "cobra-rtab-slam", "av-perception-pipeline", "px4-offboard-autonomy", "multi-object-tracker",
+              "warehouse-fleet-orchestrator", "surgical-instrument-pose", "industrial-cell-it"]
 
 
 def small_poster(rel):
@@ -147,6 +149,9 @@ def read_captions(d, repo):
 
 # short on-video labels for the new demo clips (the full captions stay in the detail view)
 DEMO_LABELS = {
+    "cobra-rtab-slam-2": "COBRA sidewinding past a van (top) while its SLAM map builds (below), 1.8x",
+    "cobra-rtab-slam-3": "COBRA sidewinding across the lab floor",
+    "cobra-rtab-slam-4": "The map RTAB-Map builds of the lab as COBRA crosses it, 6x",
     "av-perception-pipeline-1": "PointPillars 3D boxes after LiDAR-camera late fusion, recorded KITTI drive",
     "robot-ops-console-1": "KITTI LiDAR scans with ground-truth tracklet boxes, offline re-render",
     "surgical-instrument-pose-1": "Trained model's keypoint predictions on a held-out benchtop ex-vivo video",
@@ -154,7 +159,7 @@ DEMO_LABELS = {
     "vla-manipulation-simulation-2": "MuJoCo simulation: learned ACT policy opening the drawer",
     "px4-offboard-autonomy-simulation-1": "PX4 SITL flight log replayed in a Blender render, 4x speed",
     "warehouse-fleet-orchestrator-simulation-1": "Grid-world simulation: 50 robots under the lifelong PIBT scheduler",
-    "multi-object-tracker-1": "YOLOv8n + Kalman/Hungarian tracking, real time · Video: OpenCV sample sequence (vtest.avi)",
+    "multi-object-tracker-1": "YOLOv8n detections with Kalman/Hungarian tracking · Video: OpenCV sample sequence (vtest.avi)",
     "industrial-cell-it-1": "Soft-PLC + URSim UR5e cell replayed from its logged 120-part order, 2x speed",
     "cuda-kernels-bench-1": "64 MPPI-balanced cart-poles, closed-loop test replay, reference run, 0.2x speed",
     "dc-motor-driver-1": "Exploded 3D render of the KiCad board, layer by layer",
@@ -446,7 +451,7 @@ def build():
 
     rep = {
         "TILES": tiles, "FILTERS": filters, "CARDS": cards, "COURSES": courses, "SKILLS": skills,
-        "REEL": reel, "MARQUEE": marquee, "DETAIL_JSON": detail_json,
+        "REEL": reel, "HARDWARE": hardware.section(by, video_tag, ICON["arrow"]), "MARQUEE": marquee, "DETAIL_JSON": detail_json,
         "N_PUBLIC": str(n_cards), "N_REPOS": str(n_repos), "N_PORT": str(n_port), "N_COURSE": str(n_course),
         "N_DEMO": str(n_demo), "N_REEL": str(len(reel_list)),
     }

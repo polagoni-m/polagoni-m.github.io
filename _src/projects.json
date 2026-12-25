@@ -9,19 +9,19 @@
     "controls"
    ],
    "title": "Humanoid locomotion RL and mocap retargeting",
-   "summary": "Velocity-command walking for a 29-DoF Unitree G1 model trained with PPO on MuJoCo MJX, a domain-randomization ablation, CPU MuJoCo sim-to-sim checks, and a CMU mocap retargeter.",
+   "summary": "Velocity-command walking for a 29-DoF Unitree G1 model, built on MuJoCo Playground's G1 task. I trained the PPO policies, ran the domain-randomization ablation, re-checked them in CPU MuJoCo and wrote the mocap retargeter.",
    "metrics": [
     [
-     "fall rate under pushes, DR vs no DR",
+     "fall rate under pushes, with vs without domain randomization",
      "0.121 vs 0.535"
     ],
     [
-     "yaw-rate error cost of DR",
-     "0.463 vs 0.111"
+     "mean keypoint error, human walk retargeted to the G1",
+     "1.38 cm"
     ],
     [
-     "retarget keypoint error, mean",
-     "1.38 cm"
+     "degrees of freedom, Unitree G1 model",
+     "29"
     ]
    ],
    "tags": [
@@ -33,7 +33,14 @@
    "img_src": "results/locomotion/eval_ablation.png",
    "contain": true,
    "alt": "Domain-randomization ablation results",
-   "showcase": true
+   "showcase": true,
+   "clip_note": "Base task and PPO setup: MuJoCo Playground",
+   "more": [
+    [
+     "turning error (rad/s) without pushes: the push-hardened policy turns less precisely than the one trained without randomization",
+     "0.463 vs 0.111"
+    ]
+   ]
   },
   {
    "repo": "av-perception-pipeline",
@@ -119,7 +126,7 @@
    "areas": [
     "perception"
    ],
-   "title": "Multi-object tracking on a live webcam",
+   "title": "Multi-object tracking with our own data association",
    "summary": "Tracking-by-detection with YOLOv8n, OpenCV's Kalman filter with a hand-set constant-velocity model, and our own data association (Hungarian assignment over IoU or Euclidean cost) with gating and track lifecycle.",
    "metrics": [
     [
@@ -184,7 +191,8 @@
    "img_src": "results/demo.gif",
    "alt": "Franka Panda sorting objects into bins in Gazebo",
    "clip_caption": "Gazebo Harmonic simulation: Franka Panda sorting objects into bins",
-   "showcase": true
+   "showcase": true,
+   "featured": true
   },
   {
    "repo": "warehouse-fleet-orchestrator",
@@ -477,7 +485,8 @@
    "env": "Phasor simulation · one PC",
    "areas": [
     "controls",
-    "systems"
+    "systems",
+    "hardware"
    ],
    "title": "Grid protection and STATCOM study on the WSCC 9-bus system",
    "summary": "Transmission-grid protection and control on the WSCC 9-bus system: power flow, a dq-controlled STATCOM, distance, POTT, 51N and breaker-failure relays, IEC 61850 GOOSE and MMS between IED processes, and a DNP3 SCADA poll, checked against independent decoders.",
@@ -705,7 +714,7 @@
   {
    "repo": "cobra-rtab-slam",
    "kind": "Team course project · EECE 5554 · Fall 2024",
-   "team": "Team of 4 · I did the Jetson, RealSense and ROS 2 bring-up",
+   "team": "Team of 4 · I led the hardware side: Jetson, RealSense, ROS 2, wiring and power, joint motors",
    "env": "Real robot · Jetson Orin NX",
    "areas": [
     "slam",
@@ -739,7 +748,7 @@
    "alt": "RTAB-Map point cloud built onboard the COBRA robot",
    "report": "reports/cobra-presentation.pdf",
    "showcase": true,
-   "featured": true
+   "featured": false
   },
   {
    "repo": "gp-mppi-navigation",
@@ -754,16 +763,16 @@
    "summary": "MPPI for a differential-drive robot whose collision cost comes from a Gaussian-process occupancy model learned online from 2D LiDAR (750-point buffer), compared with vanilla MPPI on three maps.",
    "metrics": [
     [
+     "reached the goal, with no prior map",
+     "3 of 3 maps"
+    ],
+    [
      "sampled rollouts per step",
      "1000+"
     ],
     [
-     "maps",
-     "3"
-    ],
-    [
-     "min clearance, GP-MPPI vs MPPI",
-     "0.16 vs 0.26 m"
+     "online GP occupancy buffer",
+     "750 points"
     ]
    ],
    "tags": [
@@ -778,7 +787,13 @@
    "alt": "GP-MPPI path through a cluttered map",
    "report": "reports/gpmppi-report.pdf",
    "showcase": true,
-   "featured": true
+   "featured": true,
+   "more": [
+    [
+     "minimum clearance on the logged trial, GP-MPPI vs vanilla MPPI, which was given the true map",
+     "0.16 vs 0.26 m"
+    ]
+   ]
   },
   {
    "repo": "maglev-control",
@@ -793,11 +808,11 @@
    "summary": "PID and pole-placement state-feedback controller designs for a linearised single-axis maglev model, with controllability and Lyapunov stability checks against design targets. The repo holds the report.",
    "metrics": [
     [
-     "settling-time target (linear model)",
+     "settling time, design target",
      "~2 s"
     ],
     [
-     "overshoot target",
+     "overshoot, design target",
      "~25%"
     ],
     [
