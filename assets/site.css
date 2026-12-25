@@ -525,3 +525,5 @@ html:not(.js) button.open-detail:not(.readout){display:none}
   .menu-btn{display:grid}
   .theme-btn{margin-left:auto}
 }
+/* role-link demos carry on-screen readouts: show the whole frame */
+.reel.pinned .slide:is([data-repo="motor-controller-firmware"],[data-repo="hil-test-framework"],[data-repo="ev-inverter-power-stage"]) .slide-media video{object-fit:contain;background:#14171b}

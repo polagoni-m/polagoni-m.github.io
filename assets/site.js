@@ -7,6 +7,33 @@
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
 
+  /* ---------- role links (?focus=...): lead with the matching work, keep everything on the page ---------- */
+  function nextOf(el, sel) { do el = el.nextElementSibling; while (el && !el.matches(sel)); return el; }
+  function leadWith(box, sel, repos) {
+    var first = $(sel, box);
+    repos.forEach(function (r) {
+      var el = $(sel + '[data-repo="' + r + '"]', box);
+      if (!el) return;
+      if (el === first) first = nextOf(first, sel); else box.insertBefore(el, first);
+    });
+  }
+  if (window.__focus) {
+    var swap = window.__focus.swap, extra = $("#swap-slides");
+    if (swap && extra) {
+      var fresh = $('.slide[data-repo="' + swap[0] + '"]', extra.content), old = $('.slide[data-repo="' + swap[1] + '"]');
+      if (fresh && old) {
+        old.parentNode.replaceChild(document.importNode(fresh, true), old);
+        $("#p-" + swap[0]).removeAttribute("data-featured");
+        $("#p-" + swap[1]).setAttribute("data-featured", "");
+      }
+    }
+    leadWith($(".reel-track"), ".slide[data-repo]", window.__focus.reel);
+    leadWith($("#project-grid"), ".card", window.__focus.cards);
+    $$(".slide[data-repo] .slide-n").forEach(function (n, i) { n.textContent = ("0" + (i + 1)).slice(-2); });
+    var focusLine = $(".panel .kv dd");
+    if (focusLine) focusLine.innerHTML = window.__focus.panel;
+  }
+
   /* ---------- intro ---------- */
   // first visit: while the intro counter runs, draw one of each kind of block invisibly behind it,
   // so the graphics card has its shaders ready before the first scroll

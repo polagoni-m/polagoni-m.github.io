@@ -87,6 +87,7 @@ try{if(!r&&innerWidth>760&&!sessionStorage.getItem("booted"))d.classList.add("bo
         <span class="status"><span class="dot" aria-hidden="true"></span>Open to full-time roles &middot; Boston, MA</span>
         <h1 id="hero-title" class="split" aria-label="Mayank Goud Polagoni"><span class="line">Mayank Goud</span><span class="line">Polagoni<span class="accent">.</span></span></h1>
         <p class="lede">Robotics engineer, <strong>MS Robotics, Northeastern &rsquo;26</strong>. I build the parts of a robot that have to be right at run time: <strong>control loops and firmware</strong>, <strong>state estimation</strong> and <strong>perception</strong>, backed by tests, CI and numbers you can rerun.</p>
+        <script>(function(){var m=/[?&]focus=([a-z]+)/i.exec(location.search),F={{FOCUS_JSON}},k=m&&m[1].toLowerCase();if(!k||!Object.prototype.hasOwnProperty.call(F,k))return;window.__focus=F[k];document.querySelector(".hero .lede").innerHTML=F[k].lede})()</script>
         <div class="cta">
           <a class="btn primary magnetic" href="#demos">Watch the demos {{ICON_PLAY}}</a>
           <a class="btn magnetic" href="resume.pdf" target="_blank" rel="noopener">{{ICON_DOWNLOAD}}Résumé</a>
@@ -128,6 +129,8 @@ try{if(!r&&innerWidth>760&&!sessionStorage.getItem("booted"))d.classList.add("bo
       <div class="reel-track">{{REEL}}
         <div class="slide slide-end"><p><span class="mono">next</span><br>See what drives it.</p><a class="btn primary magnetic" href="#work">Keep going {{ICON_ARROW}}</a></div>
       </div>
+      <template id="swap-slides">{{SWAP_SLIDES}}
+      </template>
       <div class="reel-bar" aria-hidden="true"><i></i></div>
     </div>
   </section>

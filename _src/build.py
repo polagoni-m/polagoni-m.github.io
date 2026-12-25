@@ -6,6 +6,7 @@ import json
 import pathlib
 import re
 
+import focus
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "_src"
@@ -434,6 +435,21 @@ def build():
     } for p in projects}
     detail_json = json.dumps(detail, ensure_ascii=False).replace("</", "<\\/")
 
+    on_page = {"reel": {p["repo"] for p in reel_list}, "cards": {p["repo"] for p in projects if p.get("featured")}}
+    swaps = []
+    for role, f in focus.FOCUS.items():
+        ok = {k: set(v) for k, v in on_page.items()}
+        if "swap" in f:
+            new, old = f["swap"]
+            assert new in ok["cards"] and old in ok["reel"], (role, f["swap"])
+            ok["reel"] = ok["reel"] - {old} | {new}
+            ok["cards"] = ok["cards"] - {new} | {old}
+            swaps.append(new)
+        for part in ok:
+            assert set(f[part]) <= ok[part], (role, part, set(f[part]) - ok[part])
+    swap_slides = "".join(reel_panel(by[r], 1, len(reel_list)) for r in dict.fromkeys(swaps))
+    focus_json = json.dumps(focus.FOCUS, ensure_ascii=False).replace("</", "<\\/")
+
     courses = "".join(f'''
         <details class="course">
           <summary><span class="code">{e(c)}</span><span class="t">{e(t)}</span><span class="s">{e(term)}</span></summary>
@@ -448,7 +464,7 @@ def build():
 
     rep = {
         "TILES": tiles, "FILTERS": filters, "CARDS": cards, "COURSES": courses, "SKILLS": skills,
-        "REEL": reel, "MARQUEE": marquee, "DETAIL_JSON": detail_json,
+        "REEL": reel, "FOCUS_JSON": focus_json, "SWAP_SLIDES": swap_slides, "MARQUEE": marquee, "DETAIL_JSON": detail_json,
         "N_PUBLIC": str(n_cards), "N_REPOS": str(n_repos), "N_PORT": str(n_port), "N_COURSE": str(n_course),
         "N_DEMO": str(n_demo), "N_REEL": str(len(reel_list)),
     }
