@@ -12,8 +12,8 @@
    "summary": "Velocity-command walking for a 29-DoF Unitree G1 model, built on MuJoCo Playground's G1 task. I trained the PPO policies, ran the domain-randomization ablation, re-checked them in CPU MuJoCo and wrote the mocap retargeter.",
    "metrics": [
     [
-     "fall rate under pushes, with vs without domain randomization",
-     "0.121 vs 0.535"
+     "fall rate under pushes and changed dynamics, with vs without domain randomization",
+     "12.1% vs 53.5%"
     ],
     [
      "mean keypoint error, human walk retargeted to the G1",
@@ -34,13 +34,7 @@
    "contain": true,
    "alt": "Domain-randomization ablation results",
    "showcase": true,
-   "clip_note": "Base task and PPO setup: MuJoCo Playground",
-   "more": [
-    [
-     "turning error (rad/s) without pushes: the push-hardened policy turns less precisely than the one trained without randomization",
-     "0.463 vs 0.111"
-    ]
-   ]
+   "clip_note": "Base task and PPO setup: MuJoCo Playground"
   },
   {
    "repo": "av-perception-pipeline",
