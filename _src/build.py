@@ -6,7 +6,6 @@ import json
 import pathlib
 import re
 
-import hardware
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "_src"
@@ -150,8 +149,6 @@ def read_captions(d, repo):
 # short on-video labels for the new demo clips (the full captions stay in the detail view)
 DEMO_LABELS = {
     "cobra-rtab-slam-2": "COBRA sidewinding past a van (top) while its SLAM map builds (below), 1.8x",
-    "cobra-rtab-slam-3": "COBRA sidewinding across the lab floor",
-    "cobra-rtab-slam-4": "The map RTAB-Map builds of the lab as COBRA crosses it, 6x",
     "av-perception-pipeline-1": "PointPillars 3D boxes after LiDAR-camera late fusion, recorded KITTI drive",
     "robot-ops-console-1": "KITTI LiDAR scans with ground-truth tracklet boxes, offline re-render",
     "surgical-instrument-pose-1": "Trained model's keypoint predictions on a held-out benchtop ex-vivo video",
@@ -451,7 +448,7 @@ def build():
 
     rep = {
         "TILES": tiles, "FILTERS": filters, "CARDS": cards, "COURSES": courses, "SKILLS": skills,
-        "REEL": reel, "HARDWARE": hardware.section(by, video_tag, ICON["arrow"]), "MARQUEE": marquee, "DETAIL_JSON": detail_json,
+        "REEL": reel, "MARQUEE": marquee, "DETAIL_JSON": detail_json,
         "N_PUBLIC": str(n_cards), "N_REPOS": str(n_repos), "N_PORT": str(n_port), "N_COURSE": str(n_course),
         "N_DEMO": str(n_demo), "N_REEL": str(len(reel_list)),
     }

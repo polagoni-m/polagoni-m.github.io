@@ -60,7 +60,6 @@ try{if(!r&&innerWidth>760&&!sessionStorage.getItem("booted"))d.classList.add("bo
   <div class="wrap">
     <a class="brand" href="#top"><span class="mark"><img src="images/logo-wave.svg" alt="" width="30" height="30"></span><span>Mayank Polagoni</span></a>
     <ul id="menu">
-      <li><a href="#hardware">Hardware</a></li>
       <li><a href="#demos">Demos</a></li>
       <li><a href="#work">Areas</a></li>
       <li><a href="#projects">Projects</a></li>
@@ -105,7 +104,7 @@ try{if(!r&&innerWidth>760&&!sessionStorage.getItem("booted"))d.classList.add("bo
         </dl>
       </aside>
     </div>
-    <a class="scroll-cue mono" href="#hardware" aria-label="Scroll to hardware"><span>scroll</span><i></i></a>
+    <a class="scroll-cue mono" href="#demos" aria-label="Scroll to demos"><span>scroll</span><i></i></a>
     <p class="hero-note mono" aria-hidden="true">move the cursor &mdash; the arm follows it</p>
   </section>
 
@@ -120,20 +119,10 @@ try{if(!r&&innerWidth>760&&!sessionStorage.getItem("booted"))d.classList.add("bo
     </div>
   </div>
 
-  <section class="block" id="hardware" aria-labelledby="hw-title">
-    <div class="wrap">
-      <div class="head">
-        <div><span class="eyebrow scramble">01 / On real hardware</span><h2 id="hw-title">Get hands on it.</h2></div>
-        <p>Robots, boards, wiring and instruments I have worked on in person.</p>
-      </div>
-      {{HARDWARE}}
-    </div>
-  </section>
-
   <section class="reel" id="demos" aria-labelledby="demos-title">
     <div class="reel-pin">
       <div class="wrap reel-head">
-        <div><span class="eyebrow scramble">02 / Demos</span><h2 id="demos-title">Watch it run.</h2></div>
+        <div><span class="eyebrow scramble">01 / Demos</span><h2 id="demos-title">Watch it run.</h2></div>
         <p>Real output from each repo: simulation runs, recorded sensor data and logged test runs, captioned with where they ran. Scroll or swipe through them.</p>
       </div>
       <div class="reel-track">{{REEL}}
@@ -146,7 +135,7 @@ try{if(!r&&innerWidth>760&&!sessionStorage.getItem("booted"))d.classList.add("bo
   <section class="block" id="work" aria-labelledby="work-title">
     <div class="wrap">
       <div class="head">
-        <div><span class="eyebrow scramble">03 / Areas</span><h2 id="work-title">See what drives it.</h2></div>
+        <div><span class="eyebrow scramble">02 / Areas</span><h2 id="work-title">See what drives it.</h2></div>
         <p>Six areas I build in. Pick one to see its projects right below.</p>
       </div>
       <div class="areas">{{TILES}}
@@ -158,7 +147,7 @@ try{if(!r&&innerWidth>760&&!sessionStorage.getItem("booted"))d.classList.add("bo
   <section class="block" id="projects" aria-labelledby="projects-title">
     <div class="wrap">
       <div class="head">
-        <div><span class="eyebrow scramble">04 / Projects</span><h2 id="projects-title">Look under the hood.</h2></div>
+        <div><span class="eyebrow scramble">03 / Projects</span><h2 id="projects-title">Look under the hood.</h2></div>
         <p><b>Robots, controllers and perception systems, from simulation to hardware.</b> Every card links to its public repo; numbers come straight from each README, and the chip names where it runs.</p>
       </div>
       <div class="filter-bar"><span class="mono" id="filter-label">Featured builds</span><button class="btn ghost" id="filter-clear" type="button" hidden>Show all areas &times;</button></div>
@@ -173,7 +162,7 @@ try{if(!r&&innerWidth>760&&!sessionStorage.getItem("booted"))d.classList.add("bo
   <section class="block" id="coursework" aria-labelledby="course-title">
     <div class="wrap">
       <div class="head">
-        <div><span class="eyebrow scramble">05 / Coursework</span><h2 id="course-title">Learn where it started.</h2></div>
+        <div><span class="eyebrow scramble">04 / Coursework</span><h2 id="course-title">Learn where it started.</h2></div>
         <p>Smaller graded work from the MS, with code and reports in the <a class="link" href="https://github.com/polagoni-m/coursework-archive" target="_blank" rel="noopener">coursework archive</a>.</p>
       </div>
       <div class="courses">{{COURSES}}
@@ -185,7 +174,7 @@ try{if(!r&&innerWidth>760&&!sessionStorage.getItem("booted"))d.classList.add("bo
   <section class="block" id="experience" aria-labelledby="exp-title">
     <div class="wrap">
       <div class="head">
-        <div><span class="eyebrow scramble">06 / Experience</span><h2 id="exp-title">Meet who built it.</h2></div>
+        <div><span class="eyebrow scramble">05 / Experience</span><h2 id="exp-title">Meet who built it.</h2></div>
       </div>
       <ol class="timeline">
         <li class="tl-line" aria-hidden="true"><i></i></li>
@@ -220,7 +209,7 @@ try{if(!r&&innerWidth>760&&!sessionStorage.getItem("booted"))d.classList.add("bo
   <section class="block" id="skills" aria-labelledby="skills-title">
     <div class="wrap">
       <div class="head">
-        <div><span class="eyebrow scramble">07 / Skills</span><h2 id="skills-title">Open the toolbox.</h2></div>
+        <div><span class="eyebrow scramble">06 / Skills</span><h2 id="skills-title">Open the toolbox.</h2></div>
         <p>Grouped by area. Each one is used in one of my public repos or was used hands-on in a lab or coursework.</p>
       </div>
       <div class="skills">{{SKILLS}}
@@ -232,7 +221,7 @@ try{if(!r&&innerWidth>760&&!sessionStorage.getItem("booted"))d.classList.add("bo
   <section class="block" id="contact" aria-labelledby="contact-title">
     <div class="wrap contact">
       <div>
-        <span class="eyebrow scramble">08 / Contact</span>
+        <span class="eyebrow scramble">07 / Contact</span>
         <h2 id="contact-title" class="big">Let&rsquo;s build<br>the next one.</h2>
         <p>I&rsquo;m looking for full-time roles in robotics, controls, embedded systems and test &amp; validation, in Boston or anywhere I can relocate to. Email is the fastest way to reach me.</p>
         <div class="cta" style="margin-top:28px">

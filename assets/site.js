@@ -14,7 +14,7 @@
   function warmUp() {
     if (reduce || saveData) return;
     warm = document.createElement("div"); warm.className = "warm"; warm.setAttribute("aria-hidden", "true"); warm.inert = true;
-    [".marquee", ".stats", ".hw-lead", ".hw-card:not(.hw-wide)", ".reel-head", ".slide", ".area", ".card", ".head", ".timeline", ".skill", "details.course", ".channel", ".contact h2", ".reel-bar", "footer"].forEach(function (q) {
+    [".marquee", ".stats", ".reel-head", ".slide", ".area", ".card", ".head", ".timeline", ".skill", "details.course", ".channel", ".contact h2", ".reel-bar", "footer"].forEach(function (q) {
       var el = $(q); if (!el) return;
       var c = el.cloneNode(true);
       [c].concat($$("*", c)).forEach(function (n) { n.removeAttribute("id"); n.removeAttribute("hidden"); if (n.classList.contains("reveal")) n.classList.add("in"); });
@@ -281,7 +281,7 @@
     });
     t.finished.finally(function () { doc.classList.remove("vt"); var b = $(".d-media video", dlg); if (b) b.style.viewTransitionName = ""; });
   }
-  function boxOf(el) { var c = el.closest(".card, .slide, .hw-lead, .hw-wide"); return c && $(".thumb, .slide-media, .hw-media", c); }
+  function boxOf(el) { var c = el.closest(".card, .slide"); return c && $(".thumb, .slide-media", c); }
   function openDetail(repo, push) {
     var p = data[repo];
     if (!p || !dlg) return;
